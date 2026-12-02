@@ -86,27 +86,3 @@ function loopis_resubscribe_user( int $user_id ): void {
     );
     loopis_update_setting( 'unsubscribed_mail_ids', $unsubscribed_ids, false );
 }
-
-add_action( 'init', function () {
-    global $wpdb;
-
-    $blog_id   = absint( get_current_blog_id() );
-    $list_table = "app_{$blog_id}_elp_emaillist";
-
-    $unsubscribed_ids = $wpdb->get_col(
-        $wpdb->prepare(
-            "SELECT u.ID
-             FROM {$wpdb->users} AS u
-             INNER JOIN `{$list_table}` AS e
-                 ON u.user_email = e.elp_email_mail
-             WHERE e.elp_email_status = %s",
-            'Unsubscribed'
-        )
-    );
-
-    require_once LOOPIS_THEME_DIR . '/includes/functions/admin-extra/update-setting.php';
-
-    loopis_update_setting( 'unsubscribed_mail_ids', $unsubscribed_ids );
-    loopis_update_setting( 'mail_tips_subject', '🎁 Tips!' );
-    loopis_update_setting( 'mail_tips_message', 'Här kommer några tips på saker som ges bort i ditt område. 💚' );
-} );
