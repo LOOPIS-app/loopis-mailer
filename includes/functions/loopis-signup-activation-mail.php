@@ -17,7 +17,7 @@ function loopis_signup_activation_mail(string $first_name = '', string $activati
 
     $greeting = '' !== $first_name ? 'Hej ' . esc_html($first_name) : 'Hej';
     $content ='Tryck på länken för att bekräfta din e-postadress:<br> <a href="' . $activation_url . '">' . esc_html($activation_url) . '</a>';
-    $outro = 'När ditt konto är aktiverat får du ett nytt mail med inloggningsuppgifter.';
+    $outro = 'När du bekräftar så aktiveras ditt konto på LOOPIS och du kan logga in.';
 
     return loopis_mail_template($greeting, $outro, $content);
 }
