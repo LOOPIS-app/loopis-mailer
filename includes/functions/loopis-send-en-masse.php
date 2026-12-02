@@ -48,9 +48,10 @@ function loopis_send_en_masse_images_test(string $mail_content, string $mail_sub
     $user = wp_get_current_user(); 
     $safe_mail_content = nl2br(esc_html($mail_content));
     $limit = 15;
-
+    $location = get_blog_details()->blogname ?? 'Sverige';
     $base_mail =  '<div style="max-width: 500px; margin: 0 auto; padding: 5px; text-align: center; font-size: 16px;">
         <div style="margin: 10px;"><img src="https://loopis.app/wp-content/themes/loopis-theme/assets/img/LOOPIS_mail_header.png" alt="LOOPIS logotyp" width="240" /></div>
+        <p> 📍 Loopis i ' . $location . '</p>
         <div id="message" style="white-space: pre-wrap;"><p style="margin: 5px">'.$safe_mail_content.'</p></div>
         </div>';
 
@@ -90,8 +91,10 @@ function loopis_send_en_masse_images_test(string $mail_content, string $mail_sub
 function loopis_send_en_masse_images(string $mail_content, string $mail_subject){
     $safe_mail_content = nl2br(esc_html($mail_content));
 
+    $location = get_blog_details()->blogname ?? 'Sverige';
     $base_mail =  '<div style="max-width: 500px; margin: 0 auto; padding: 5px; text-align: center; font-size: 16px;">
         <div style="margin: 10px;"><img src="https://loopis.app/wp-content/themes/loopis-theme/assets/img/LOOPIS_mail_header.png" alt="LOOPIS logotyp" width="240" /></div>
+        <p> 📍 Loopis i ' . $location . '</p>
         <div id="message" style="white-space: pre-wrap;"><p style="margin: 5px">'.$safe_mail_content.'</p></div>
         </div>';
     
