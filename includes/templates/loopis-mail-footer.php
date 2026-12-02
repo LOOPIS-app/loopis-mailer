@@ -61,7 +61,7 @@ function unregister_url(int $user_id){
             'uid'   => $user_id,
             'token' => loopis_unsubscribe_token( $user_id ),
         ],
-        home_url( '/unregister/' )
+        home_url( '/link/' )
     );
     return $url;
 }
