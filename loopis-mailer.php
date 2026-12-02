@@ -67,7 +67,7 @@ function loopis_unsubscribe_user(int $user_id){
 
     $unsubscribed_ids[] = $user_id;
     $unsubscribed_ids = array_values( array_unique( array_map( 'absint', $unsubscribed_ids ) ) );
-
+    require_once LOOPIS_THEME_DIR . '/includes/functions/admin-extra/update-setting.php';
     loopis_update_setting( 'unsubscribed_mail_ids', $unsubscribed_ids, false );
 }
 
@@ -84,5 +84,6 @@ function loopis_resubscribe_user( int $user_id ): void {
             static fn( $id ) => $id !== $user_id
         )
     );
+    require_once LOOPIS_THEME_DIR . '/includes/functions/admin-extra/update-setting.php';
     loopis_update_setting( 'unsubscribed_mail_ids', $unsubscribed_ids, false );
 }

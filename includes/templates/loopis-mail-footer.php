@@ -48,9 +48,7 @@ function loopis_weekly_mail_footer(int $user_id): string {
 
         <img src="'.LOOPIS_MAILER_URI.'/assets/img/LOOPIS_mail_footer.png" alt="" width="300" />
 
-        <p> 📍 Loopis i ' . $location . '</p>
-
-        Vill du inte ha tipsmail längre?<a href="'.unregister_url($user_id).'">Klicka här!</a>
+        Vill du inte ha tips från ' . $location . ' längre? <a href="'.unregister_url($user_id).'">Klicka här!</a>
         </div>';
     return $html;
 }
