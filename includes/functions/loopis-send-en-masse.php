@@ -133,6 +133,7 @@ function loopis_send_en_masse_images(string $mail_content, string $mail_subject)
 
         $users = get_users([
             'exclude'    => $unsubscribed_ids,
+            'role__not_in' => ['member_earlier'],
             'blog_id' => get_current_blog_id(),
             'number'     => $batch_size,
             'offset'     => $offset,
